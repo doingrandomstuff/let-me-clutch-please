@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "let-me-clutch-please",
+	"version": "${version}",
+	"name": "Let me clutch please!",
+	"description": "Pick block keeps taking away my water bucket on slot 3. I'm taking this into my own hands.",
+	"authors": [
+		"doingrandomstuff"
+	],
+	"contact": {
+		"homepage": "",
+		"sources": "https://github.com/doingrandomstuff/let-me-clutch-please"
+	},
+	"license": "All rights reserved",
+	"icon": "assets/let-me-clutch-please/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.letmeclutchplease.LetMeClutchPlease"
+		]
+	},
+	"mixins": [
+		"let-me-clutch-please.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
