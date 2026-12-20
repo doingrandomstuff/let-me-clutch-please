@@ -12,12 +12,12 @@ public interface InventoryAccessorMixin {
 	@Accessor("selected")
 	int getSelected();
 
-	@Accessor("selected")
-	void setSelected(int value);
+	//@Accessor("selected")
+	//void setSelected(int value);
 	
 	@Accessor("items")
 	NonNullList<ItemStack> getItems();
 
-	@Accessor("items")
-	void setSelected(NonNullList<ItemStack> value);
+	//@Accessor("items")
+	//void setItems(NonNullList<ItemStack> value);
 }

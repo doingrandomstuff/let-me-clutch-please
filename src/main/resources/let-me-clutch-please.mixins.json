@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"GetSuitableHotbarSlotRedirect",
-		"InventoryAccessorMixin"
+		"InventoryAccessorMixin",
+		"ItemAccessorMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
