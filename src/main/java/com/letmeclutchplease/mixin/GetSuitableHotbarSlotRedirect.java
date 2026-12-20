@@ -18,36 +18,42 @@ import org.slf4j.LoggerFactory;
 
 @Mixin(Inventory.class)
 public abstract class GetSuitableHotbarSlotRedirect implements Container, Nameable {
-	private static final Logger LOGGER = LoggerFactory.getLogger("let-me-clutch-please");
+	//private static final Logger LOGGER = LoggerFactory.getLogger("let-me-clutch-please");
 
 	private static final TagKey<Item> skippedByPickBlockTag = TagKey.create(Registries.ITEM,Identifier.fromNamespaceAndPath("letmeclutchplease", "skipped_by_pick_block"));
 
+	private static final boolean modEnabled = true; // todo later
+
 	@WrapOperation(method = "pickSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;getSuitableHotbarSlot()I"))
 	private int redirectedGetHotbarSlot(Inventory instance, Operation<Integer> original) {
-		InventoryAccessorMixin accessorInstance = (InventoryAccessorMixin)(Object)instance;
+		if (modEnabled) {
+			InventoryAccessorMixin accessorInstance = (InventoryAccessorMixin)(Object)instance;
 
-		for (int slot = 0; slot < 9; slot++) {
-			int index = (accessorInstance.getSelected() + slot) % 9;
-			if (accessorInstance.getItems().get(index).isEmpty()) {
-				return index;
+			for (int slot = 0; slot < 9; slot++) {
+				int index = (accessorInstance.getSelected() + slot) % 9;
+				if (accessorInstance.getItems().get(index).isEmpty()) {
+					return index;
+				}
 			}
-		}
 
-		for (int slot = 0; slot < 9; slot++) {
-			int index = (accessorInstance.getSelected() + slot) % 9;
+			for (int slot = 0; slot < 9; slot++) {
+				int index = (accessorInstance.getSelected() + slot) % 9;
 
-			ItemStack currentItemStack = accessorInstance.getItems().get(index);
-			Item currentItem = currentItemStack.getItem();
+				ItemStack currentItemStack = accessorInstance.getItems().get(index);
+				Item currentItem = currentItemStack.getItem();
 
-			ItemAccessorMixin accessorCurrentItem = (ItemAccessorMixin)(Object)currentItem;
+				ItemAccessorMixin accessorCurrentItem = (ItemAccessorMixin)(Object)currentItem;
 
-			final boolean isTaggedSkip = (accessorCurrentItem.getBuiltInRegistryHolder().is(skippedByPickBlockTag));
+				final boolean isTaggedSkip = (accessorCurrentItem.getBuiltInRegistryHolder().is(skippedByPickBlockTag));
 
-			if (!accessorInstance.getItems().get(index).isEnchanted() && !isTaggedSkip) {
-				return index;
+				if (!accessorInstance.getItems().get(index).isEnchanted() && !isTaggedSkip) {
+					return index;
+				}
 			}
-		}
 
-		return accessorInstance.getSelected();
+			return accessorInstance.getSelected();
+		} else {
+			return original.call(instance);
+		}
 	}
 }

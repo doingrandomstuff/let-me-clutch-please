@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "let-me-clutch-please",
-	"version": "${version}",
+	"version": "test-1",
 	"name": "Let me clutch please!",
 	"description": "Pick block keeps taking away my water bucket on slot 3. I'm taking this into my own hands.",
 	"authors": [
